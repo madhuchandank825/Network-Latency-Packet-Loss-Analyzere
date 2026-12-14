@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Pulse | Latency & Packet Loss Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><div class="brand"><span class="brand-icon">⌁</span><span>NET<span class="brand-accent">PULSE</span></span></div><div class="side-label">WORKSPACE</div><a class="nav active" href="/">◫ <span>Overview</span></a><a class="nav" href="#history">◷ <span>Monitoring history</span></a><div class="sidebar-bottom"><div class="pulse-dot"></div><div><b>Monitoring engine</b><small>Ready to probe</small></div></div></aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">NETWORK INTELLIGENCE / OVERVIEW</div><h1>Network performance</h1><p class="subhead">Measure connection health, latency and packet delivery.</p></div><div class="live-tag"><i></i> SYSTEM READY</div></header>
+    <section class="control-panel"><div class="panel-heading"><div><span class="section-kicker">NEW TEST</span><h2>Configure a network probe</h2></div><span class="secure">● TCP CONNECT TEST</span></div>
+      <div class="form-grid"><label class="field target-field"><span>HOSTNAME OR IP ADDRESS</span><input id="target" value="google.com" placeholder="e.g. example.com" autocomplete="off"></label><label class="field"><span>PORT</span><input id="port" type="number" min="1" max="65535" value="443"></label><label class="field"><span>PROBES</span><select id="count"><option value="3">3 probes</option><option value="5" selected>5 probes</option><option value="10">10 probes</option></select></label><button id="runBtn" class="run-btn" onclick="runMonitor()"><span>▶</span> Run analysis</button></div>
+      <div id="message" class="message">Enter a host and run an analysis to view network performance.</div>
+    </section>
+    <section class="metrics"><div class="metric-card"><div class="metric-top"><span>AVG. LATENCY</span><span class="metric-icon">◉</span></div><div class="metric-value" id="avg">— <small>ms</small></div><div class="metric-note">Mean connection response time</div></div><div class="metric-card"><div class="metric-top"><span>CONNECTION FAILURE</span><span class="metric-icon">⇄</span></div><div class="metric-value" id="loss">— <small>%</small></div><div class="metric-note">Unsuccessful probes</div></div><div class="metric-card"><div class="metric-top"><span>JITTER</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="jitter">— <small>ms</small></div><div class="metric-note">Average change between responses</div></div><div class="metric-card"><div class="metric-top"><span>NETWORK STATUS</span><span class="metric-icon">◌</span></div><div class="status-value" id="status">Awaiting test</div><div class="metric-note" id="received">No probes recorded</div></div></section>
+    <section class="chart-panel"><div class="chart-head"><div><span class="section-kicker">PERFORMANCE TREND</span><h2>Latency over time</h2></div><span class="chart-unit">RESPONSE TIME · MS</span></div><div class="chart-wrap"><canvas id="latencyChart"></canvas><div id="emptyChart" class="empty-chart">Your latency trend will appear after the first test.</div></div></section>
+    <section class="history-panel" id="history"><div class="history-head"><div><span class="section-kicker">RECENT ACTIVITY</span><h2>Monitoring history</h2></div><a class="export-btn" href="/api/export">↓ Export CSV</a></div><div class="table-scroll"><table><thead><tr><th>TARGET</th><th>LATENCY</th><th>FAILURE</th><th>JITTER</th><th>STATUS</th><th>TIME (UTC)</th></tr></thead><tbody id="historyBody"><tr><td colspan="6" class="empty-row">No monitoring history yet.</td></tr></tbody></table></div></section>
+    <footer>NETWORK PULSE <span>·</span> TCP CONNECTIVITY MONITOR <span>·</span> BUILT WITH PYTHON & FLASK</footer>
+  </main>
+</div><script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

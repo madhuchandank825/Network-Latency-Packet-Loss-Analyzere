@@ -1,4 +1,30 @@
 # Network Latency & Packet Loss Analyzer
+# Network Latency & Packet Loss Analyzer
+
+A Python Flask-based web application to monitor network
+latency, connection failures, and network performance.
+
+## Live Demo
+https://network-latency-packet-loss-analyzere.onrender.com
+
+## GitHub Repository
+https://github.com/madhuchandank825/Network-Latency-Packet-Loss-Analyzere
+
+## Technologies Used
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- Chart.js
+
+## Features
+- Network latency monitoring
+- Packet/connection failure tracking
+- Real-time monitoring dashboard
+- Performance history
+- Graphical visualization
 
 A Flask dashboard that measures TCP connection response time, failed connection attempts, latency variation (jitter), and stores results in SQLite. Includes a latency chart and CSV export.
 
